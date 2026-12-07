@@ -1513,8 +1513,8 @@ void CMenus::RenderPopupFullscreen(CUIRect Screen)
 	}
 	else if(m_Popup == POPUP_STYLE_PICKER) // bestclient
 	{
-		const float PopupW = std::min(Screen.w - 120.0f, 900.0f);
-		const float PopupH = 320.0f;
+		const float PopupW = std::clamp(Screen.w - 60.0f, 320.0f, 900.0f);
+		const float PopupH = std::min(Screen.h - 40.0f, 320.0f);
 		Box.x = Screen.x + (Screen.w - PopupW) * 0.5f;
 		Box.y = Screen.y + (Screen.h - PopupH) * 0.5f;
 		Box.w = PopupW;

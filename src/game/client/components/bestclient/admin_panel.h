@@ -132,6 +132,9 @@ private:
 	CButtonContainer m_TabLogsButton;
 	CButtonContainer m_RconLoginButton;
 	CButtonContainer m_RconLogoutButton;
+#if defined(CONF_PLATFORM_ANDROID)
+	CButtonContainer m_CloseButton;
+#endif
 	CButtonContainer m_ClearLogsButton;
 
 	CButtonContainer m_SayButton;

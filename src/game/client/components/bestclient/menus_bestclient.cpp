@@ -628,7 +628,7 @@ void CMenus::RenderSettingsBestClientConfigPresets(CUIRect MainView)
 	{
 		CUIRect Top, NameColumn, Actions;
 		MainView.HSplitTop(30.0f + MarginSmall + 30.0f, &Top, &MainView);
-		Top.VSplitLeft(300.0f, &NameColumn, &Actions);
+		Top.VSplitLeft(std::min(300.0f, Top.w * 0.48f), &NameColumn, &Actions);
 		CUIRect NameCard;
 		NameColumn.HSplitTop(60.0f, &NameCard, &NameColumn);
 		NameCard.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.25f), IGraphics::CORNER_ALL, 5.0f);
@@ -924,9 +924,14 @@ void CMenus::RenderSettingsBestClientVisuals(CUIRect MainView)
 	const float RealHitboxColorLineSize = 25.0f;
 	const float RealHitboxColorLineSpacing = 5.0f;
 	const float RealHitboxColorHeight = g_Config.m_BcShowRealHitbox ? RealHitboxColorLineSize + RealHitboxColorLineSpacing : 0.0f;
+#if !defined(CONF_PLATFORM_ANDROID)
+	constexpr float VisualsQoLCheckboxLines = 11.0f;
+#else
+	constexpr float VisualsQoLCheckboxLines = 10.0f;
+#endif
 	const float VisualsQoLBlockHeight =
 		LineSize + MarginSmall +
-		11.0f * LineSize +
+		VisualsQoLCheckboxLines * LineSize +
 		RealHitboxColorHeight +
 		3.0f * LineSize;
 	CUIRect VisualsQoLBlock;
@@ -983,11 +988,13 @@ void CMenus::RenderSettingsBestClientVisuals(CUIRect MainView)
 		BcMenuBadges::DrawNew(Graphics(), Ui(), TextRender(), &MaxFpsRow, MarginSmall);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_BcDisplayMaxFps, BcLocalize("Display max FPS"), &g_Config.m_BcDisplayMaxFps, &MaxFpsRow, LineSize);
 	}
+#if !defined(CONF_PLATFORM_ANDROID)
 	static int s_DiscordRpcApplied = -1;
 	if(s_DiscordRpcApplied < 0)
 		s_DiscordRpcApplied = g_Config.m_BcDiscordRPC;
 	if(DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_BcDiscordRPC, BcLocalize("Bestclient discord rpc (restart requires)"), &g_Config.m_BcDiscordRPC, &VisualsQoLBlock, LineSize))
 		m_NeedRestartDiscord = g_Config.m_BcDiscordRPC != s_DiscordRpcApplied;
+#endif
 	VisualsQoLBlock.HSplitTop(LineSize, &Button, &VisualsQoLBlock);
 	Ui()->DoScrollbarOption(&g_Config.m_BcWheelScale, &g_Config.m_BcWheelScale, &Button, BcLocalize("Bind/Emote wheel scale"), 50, 100, &CUi::ms_LinearScrollbarScale, CUi::SCROLLBAR_OPTION_DELAYUPDATE, "%");
 	VisualsQoLBlock.HSplitTop(LineSize, &Button, &VisualsQoLBlock);

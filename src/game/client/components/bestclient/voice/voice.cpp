@@ -2184,7 +2184,18 @@ bool CVoiceChat::OpenAudioDevices()
 	WantedCapture.samples = BestClientVoice::FRAME_SIZE;
 	WantedCapture.callback = nullptr;
 
+#if defined(CONF_PLATFORM_ANDROID)
+	static bool s_RequestedMicPermission = false;
+	static bool s_HasMicPermission = false;
+	if(!s_RequestedMicPermission)
+	{
+		s_RequestedMicPermission = true;
+		s_HasMicPermission = SDL_AndroidRequestPermission("android.permission.RECORD_AUDIO") == SDL_TRUE;
+	}
+	const int CaptureDeviceCount = s_HasMicPermission ? SDL_GetNumAudioDevices(1) : 0;
+#else
 	const int CaptureDeviceCount = SDL_GetNumAudioDevices(1);
+#endif
 	if(CaptureDeviceCount < 0)
 	{
 		dbg_msg("voice", "failed to query capture devices, voice transmit disabled: %s", SDL_GetError());

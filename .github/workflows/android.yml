@@ -34,7 +34,7 @@ jobs:
 
     - name: Cache Android SDK
       id: cache-android-sdk
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: /home/runner/Android/Sdk
         key: android-sdk-ndk-r29-bt36.1-${{ hashFiles('scripts/android/download_android_sdk.sh') }}
@@ -76,7 +76,7 @@ jobs:
         TW_KEY_NAME: /home/runner/BestClient.jks
         TW_KEY_ALIAS: BestClient-Key
         TW_VERSION_NAME: "3.1.1"
-        TARGET_ABI: ${{ inputs.abi || 'arm64' }}
+        TARGET_ABI: ${{ inputs.abi || 'all' }}
         BUILD_TYPE: ${{ inputs.build_type || 'Release' }}
       run: |
         export TW_KEY_PW="$(openssl rand -base64 32)"

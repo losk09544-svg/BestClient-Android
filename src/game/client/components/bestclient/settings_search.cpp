@@ -254,10 +254,13 @@ static void OpenSearchPopup(CMenus *pMenus, CUi *pUi, CGameClient *pGameClient, 
 	gs_PopupContext.m_pMenus = pMenus;
 	gs_PopupContext.m_pUi = pUi;
 	gs_PopupContext.m_pGameClient = pGameClient;
-	const float PopupW = 320.0f;
-	const float PopupH = 320.0f;
-	const float X = BestClientUiTheme::IsSettingsNavOnLeft() ? Anchor.x : (Anchor.x + Anchor.w - PopupW);
-	const float Y = Anchor.y + Anchor.h + 4.0f;
+	const CUIRect *pScreen = pUi->Screen();
+	const float PopupW = std::min(320.0f, std::max(180.0f, pScreen->w - 16.0f));
+	const float PopupH = std::min(320.0f, std::max(180.0f, pScreen->h - 16.0f));
+	const float RawX = BestClientUiTheme::IsSettingsNavOnLeft() ? Anchor.x : (Anchor.x + Anchor.w - PopupW);
+	const float RawY = Anchor.y + Anchor.h + 4.0f;
+	const float X = std::clamp(RawX, pScreen->x + 8.0f, std::max(pScreen->x + 8.0f, pScreen->x + pScreen->w - PopupW - 8.0f));
+	const float Y = std::clamp(RawY, pScreen->y + 8.0f, std::max(pScreen->y + 8.0f, pScreen->y + pScreen->h - PopupH - 8.0f));
 	pUi->DoPopupMenu(&gs_PopupContext, X, Y, PopupW, PopupH, &gs_PopupContext, PopupRender);
 	gs_ForceSearchFocus = true;
 	pUi->SetActiveItem(&gs_SearchInput);

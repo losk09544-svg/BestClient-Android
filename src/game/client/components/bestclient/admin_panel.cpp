@@ -1119,6 +1119,19 @@ void CAdminPanel::RenderPanel(const CUIRect &Screen)
 	Header.VSplitLeft(Header.w * 0.55f, &HeaderLeft, &HeaderRight);
 	Ui()->DoLabel(&HeaderLeft, Localize("Admin Panel"), 17.0f, TEXTALIGN_ML);
 
+#if defined(CONF_PLATFORM_ANDROID)
+	{
+		CUIRect CloseButton;
+		HeaderRight.VSplitRight(70.0f, &HeaderRight, &CloseButton);
+		HeaderRight.VSplitRight(8.0f, &HeaderRight, nullptr);
+		if(GameClient()->m_Menus.DoButton_Menu(&m_CloseButton, Localize("Close"), 0, &CloseButton))
+		{
+			SetActive(false);
+			return;
+		}
+	}
+#endif
+
 	if(Client()->RconAuthed())
 	{
 		const int LocalAuth = LocalAuthLevel();

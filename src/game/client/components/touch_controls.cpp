@@ -805,6 +805,11 @@ bool CTouchControls::OnTouchState(std::vector<IInput::CTouchFingerState> &vTouch
 		GameClient()->m_Menus.IsActive() ||
 		GameClient()->m_Emoticon.IsActive() ||
 		GameClient()->m_Spectator.IsActive() ||
+		GameClient()->m_HudEditor.IsActive() ||
+		GameClient()->m_AdminPanel.IsActive() ||
+		GameClient()->m_SpecPauseRadio.IsActive() ||
+		GameClient()->m_BindWheel.IsActive() ||
+		GameClient()->m_FastActions.IsActive() ||
 		m_PreviewAllButtons)
 	{
 		ResetButtons();
@@ -827,7 +832,12 @@ void CTouchControls::OnRender()
 		return;
 	if(GameClient()->m_Chat.IsActive() ||
 		GameClient()->m_Emoticon.IsActive() ||
-		GameClient()->m_Spectator.IsActive())
+		GameClient()->m_Spectator.IsActive() ||
+		GameClient()->m_HudEditor.IsActive() ||
+		GameClient()->m_AdminPanel.IsActive() ||
+		GameClient()->m_SpecPauseRadio.IsActive() ||
+		GameClient()->m_BindWheel.IsActive() ||
+		GameClient()->m_FastActions.IsActive())
 	{
 		return;
 	}

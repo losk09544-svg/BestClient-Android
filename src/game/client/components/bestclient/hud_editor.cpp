@@ -1224,6 +1224,21 @@ void CHudEditor::RenderOverlay(vec2 MousePos)
 	Graphics()->DrawRect(ResetRect.x, ResetRect.y, ResetRect.w, ResetRect.h, ResetColor, IGraphics::CORNER_ALL, 4.0f);
 	Ui()->DoLabel(&ResetRect, BcLocalize("Reset All"), 6.5f, TEXTALIGN_MC);
 
+#if defined(CONF_PLATFORM_ANDROID)
+	CUIRect DoneRect = {78.0f, 8.0f, 44.0f, 16.0f};
+	const bool DoneHovered = PointInRect(MousePos, DoneRect);
+	Graphics()->DrawRect(DoneRect.x, DoneRect.y, DoneRect.w, DoneRect.h, DoneHovered ? ColorRGBA(0.32f, 0.78f, 0.46f, 0.72f) : ColorRGBA(0.32f, 0.78f, 0.46f, 0.48f), IGraphics::CORNER_ALL, 4.0f);
+	Ui()->DoLabel(&DoneRect, Localize("Done"), 6.5f, TEXTALIGN_MC);
+
+	if(m_SelectedModule != HudLayout::MODULE_COUNT && IsEditableModule(m_SelectedModule))
+	{
+		CUIRect SettingsRect = {126.0f, 8.0f, 58.0f, 16.0f};
+		const bool SettingsHovered = PointInRect(MousePos, SettingsRect);
+		Graphics()->DrawRect(SettingsRect.x, SettingsRect.y, SettingsRect.w, SettingsRect.h, SettingsHovered ? ColorRGBA(0.28f, 0.56f, 0.92f, 0.72f) : ColorRGBA(0.28f, 0.56f, 0.92f, 0.48f), IGraphics::CORNER_ALL, 4.0f);
+		Ui()->DoLabel(&SettingsRect, Localize("Settings"), 6.5f, TEXTALIGN_MC);
+	}
+#endif
+
 	Ui()->MapScreen();
 	Ui()->RenderPopupMenus();
 	if(m_PopupClosing)
@@ -1272,6 +1287,12 @@ void CHudEditor::OnRender()
 
 	CUIRect ResetRect = {8.0f, 8.0f, 66.0f, 16.0f};
 	const bool ResetHovered = PointInRect(MousePos, ResetRect);
+#if defined(CONF_PLATFORM_ANDROID)
+	CUIRect DoneRect = {78.0f, 8.0f, 44.0f, 16.0f};
+	CUIRect SettingsRect = {126.0f, 8.0f, 58.0f, 16.0f};
+	const bool DoneHovered = PointInRect(MousePos, DoneRect);
+	const bool SettingsHovered = m_SelectedModule != HudLayout::MODULE_COUNT && IsEditableModule(m_SelectedModule) && PointInRect(MousePos, SettingsRect);
+#endif
 
 	if(RightClicked && m_HoveredModule != HudLayout::MODULE_COUNT && IsEditableModule(m_HoveredModule))
 	{
@@ -1287,6 +1308,24 @@ void CHudEditor::OnRender()
 		m_ResizeCorner = RESIZE_CORNER_NONE;
 		m_PressedOnReset = false;
 	}
+#if defined(CONF_PLATFORM_ANDROID)
+	else if(LeftClicked && DoneHovered)
+	{
+		Deactivate();
+		Ui()->FinishCheck();
+		Ui()->ClearHotkeys();
+		return;
+	}
+	else if(LeftClicked && SettingsHovered)
+	{
+		OpenModuleSettings(GetModuleVisual(m_SelectedModule));
+		m_Dragging = false;
+		m_PressedModule = HudLayout::MODULE_COUNT;
+		m_ResizingModule = HudLayout::MODULE_COUNT;
+		m_ResizeCorner = RESIZE_CORNER_NONE;
+		m_PressedOnReset = false;
+	}
+#endif
 	else if(LeftClicked && ResetHovered)
 	{
 		SModuleVisual aVisuals[MAX_MODULE_VISUALS];
