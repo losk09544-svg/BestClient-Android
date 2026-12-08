@@ -2,6 +2,7 @@
 #if !defined(CONF_PLATFORM_EMSCRIPTEN)
 
 #include <base/dbg.h>
+#include <base/fs.h>
 #include <base/log.h>
 #include <base/str.h>
 #include <base/thread.h>
@@ -157,7 +158,10 @@ bool CHttpRequestCurl::ConfigureHandle(CURL *pHandle)
 	}
 
 #ifdef CONF_PLATFORM_ANDROID
-	curl_easy_setopt(pHandle, CURLOPT_CAPATH, "/system/etc/security/cacerts");
+	if(fs_is_dir("/apex/com.android.conscrypt/cacerts"))
+		curl_easy_setopt(pHandle, CURLOPT_CAPATH, "/apex/com.android.conscrypt/cacerts");
+	else
+		curl_easy_setopt(pHandle, CURLOPT_CAPATH, "/system/etc/security/cacerts");
 #endif
 
 	switch(m_Type)
